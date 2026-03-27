@@ -1,59 +1,61 @@
-# Frontend
+# TradeX - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.4.
+Interface de gerenciamento de ordens de trade, construida com Angular 21 e PrimeNG 21.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js >= 20.19
+- Backend rodando em `http://localhost:3001`
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Setup
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Executando
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+A aplicacao sobe em `http://localhost:4200`.
 
-To build the project run:
+## Testes
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Usa Vitest como test runner com Angular TestBed.
 
-## Running unit tests
+## Paginas
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### /trades - Lista de Ordens
 
-```bash
-ng test
-```
+- Tabela paginada com lazy loading (server-side)
+- Colunas: par, side, tipo, quantidade, preco, status, data
+- Acoes: visualizar detalhes, deletar
+- Estado de erro com retry
+- Estado vazio com CTA para criar primeira ordem
 
-## Running end-to-end tests
+### /trades/new - Nova Ordem
 
-For end-to-end (e2e) testing, run:
+- Formulario com campos: side, type, pair, amount, price
+- Status fixo como "open"
+- Validacao: todos os campos obrigatorios, amount >= 0.01
+- Mensagens de sucesso/erro
 
-```bash
-ng e2e
-```
+### /trades/:id - Detalhe da Ordem
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- Edicao de todos os campos incluindo status
+- Metadados: ID, status, datas de criacao/atualizacao
+- Acoes: salvar, deletar, voltar
 
-## Additional Resources
+## Stack
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular](https://angular.dev/) 21 (standalone components, signals)
+- [PrimeNG](https://primeng.org/) 21 (Aura dark theme)
+- [PrimeIcons](https://primeng.org/icons)
+- [Vitest](https://vitest.dev/) 4
+- [TypeScript](https://www.typescriptlang.org/) 5.9
