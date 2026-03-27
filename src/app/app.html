@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <header class="app-topbar">
+    <a routerLink="/trades" class="app-topbar__brand">
+      <div class="app-topbar__logo">TX</div>
+      <span class="app-topbar__name">TradeX</span>
+    </a>
+    <nav class="app-topbar__nav">
+      <a routerLink="/trades" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="pi pi-list"></i>
+        Orders
+      </a>
+      <a routerLink="/trades/new" routerLinkActive="active">
+        <i class="pi pi-plus-circle"></i>
+        New Order
+      </a>
+    </nav>
+  </header>
+  <main class="app-content">
+    <router-outlet />
+  </main>
+</div>
